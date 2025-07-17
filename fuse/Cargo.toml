@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-fuser = "0.11"
+fuser = { version = "0.11", default-features = false }
 erofs-sys = { path = "../erofs-sys" }
 clap = { version = "4", features = ["derive", "cargo"] }
+
+[features]
+default = []
+libfuse = ["fuser/libfuse"]
