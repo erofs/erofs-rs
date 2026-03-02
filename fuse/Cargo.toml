@@ -1,9 +1,16 @@
 [package]
-name = "fuse"
+name = "erofs-fuse"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
-fuser = "0.11"
+fuser = { version = "0.17", default-features = false }
 erofs-sys = { path = "../erofs-sys" }
 clap = { version = "4", features = ["derive", "cargo"] }
+
+[features]
+default = []
+libfuse = ["fuser/libfuse"]
+
+[lints]
+workspace = true
