@@ -23,23 +23,39 @@ pub(crate) const EROFS_SUPER_OFFSET: Off = 1024;
 
 pub(crate) mod alloc_helper;
 pub(crate) mod compression;
+
 /// Data Module
 pub mod data;
+
+/// Devices module
 pub(crate) mod devices;
+
 /// Dir Module
 pub mod dir;
+
 /// Errno Module
 pub mod errnos;
+
 /// Inode Module
 pub mod inode;
+
+/// Map module
 pub(crate) mod map;
+
+/// ✅ NEW: Chunk-based inode support module
+pub mod chunks;
+
 /// Operations Modules
 pub mod operations;
+
 /// Superblock
 pub mod superblock;
+
 /// Xattrs Module
 pub mod xattrs;
+
 pub(crate) use errnos::Errno;
+
 /// Documentation
 pub type PosixResult<T> = Result<T, errnos::Errno>;
 
